@@ -164,7 +164,7 @@ final class StatusBarController: NSObject {
         window.contentView = NSHostingView(
             rootView: SettingsView(configManager: configManager)
         )
-        window.center()
+        window.centerOnMouseScreen()
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.makeKeyAndOrderFront(nil)
@@ -192,7 +192,7 @@ final class StatusBarController: NSObject {
         )
         window.title = "How to Use ScreenDial"
         window.contentView = NSHostingView(rootView: OnboardingView())
-        window.center()
+        window.centerOnMouseScreen()
         window.isReleasedWhenClosed = false
         window.delegate = self
         NSApp.setActivationPolicy(.regular)
@@ -216,7 +216,7 @@ final class StatusBarController: NSObject {
         )
         window.title = "About ScreenDial"
         window.contentView = NSHostingView(rootView: AboutView())
-        window.center()
+        window.centerOnMouseScreen()
         window.isReleasedWhenClosed = false
         window.delegate = self
         NSApp.setActivationPolicy(.regular)
@@ -250,5 +250,34 @@ extension StatusBarController: NSWindowDelegate {
                 NSApp.setActivationPolicy(.accessory)
             }
         }
+    }
+}
+
+// MARK: - Screen helpers
+
+extension NSScreen {
+    static var withMouse: NSScreen? {
+        let mouseLocation = NSEvent.mouseLocation
+        return NSScreen.screens.first { $0.frame.contains(mouseLocation) }
+            ?? NSScreen.main
+    }
+}
+
+extension NSWindow {
+    /// Centers the window on the screen currently holding the mouse
+    /// cursor so menu-bar windows surface on the display the user is
+    /// actively using rather than the primary screen.
+    func centerOnMouseScreen() {
+        guard let screen = NSScreen.withMouse else {
+            center()
+            return
+        }
+        let visible = screen.visibleFrame
+        let size = frame.size
+        let origin = NSPoint(
+            x: visible.midX - size.width / 2,
+            y: visible.midY - size.height / 2
+        )
+        setFrameOrigin(origin)
     }
 }

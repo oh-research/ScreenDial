@@ -34,11 +34,7 @@ brew install --cask screendial
 
 1. [Releases](https://github.com/oh-research/ScreenDial/releases)에서 `.dmg` 다운로드
 2. `ScreenDial.app`을 `/Applications`로 드래그
-3. 최초 실행 전 Gatekeeper 우회:
-   ```bash
-   xattr -cr /Applications/ScreenDial.app
-   ```
-4. 앱을 실행하면 **How to Use** 창이 자동으로 열려 사용법과 권한 설정을 안내합니다
+3. 앱을 실행하면 **How to Use** 창이 자동으로 열려 사용법과 권한 설정을 안내합니다
 
 ## 메뉴
 
